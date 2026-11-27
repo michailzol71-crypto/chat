@@ -1,0 +1,26 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build project
+        run: |
+          echo "Запуск сборки проекта..."
+          # Добавьте сюда команды сборки вашего стека (например, npm run build, dotnet build, cargo build и т.д.)
+
+      - name: Run tests
+        run: |
+          echo "Запуск тестов..."
+          # Добавьте сюда команды тестирования
